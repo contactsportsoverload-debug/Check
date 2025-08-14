@@ -1,0 +1,15 @@
+"lang"
+{
+    "Language" "English"
+    "Tokens"
+    {
+        "custom_end_screen_victory_condition"   "Victory Condition"
+        "custom_end_screen_legend_kills"        "Kills"
+        "custom_end_screen_legend_deaths"       "Deaths"
+        "custom_end_screen_legend_assists"      "Assists"
+        "custom_end_screen_legend_items"        "Items"
+        "custom_end_screen_legend_gold"         "Gold"
+        "ConquestTeamPoints"                    "Points"
+        "CustomEndScreenClose"                  "Close"
+    }
+}

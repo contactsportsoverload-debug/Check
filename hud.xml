@@ -1,0 +1,63 @@
+<!--
+  hud.xml
+  HUD: Double Down panel + NEW Collapsible Information Panel.
+-->
+<root>
+    <scripts>
+        <include src="file://{resources}/scripts/custom_game/hud.js" />
+    </scripts>
+
+    <styles>
+        <include src="s2r://panorama/styles/dotastyles.css" />
+        <include src="file://{resources}/styles/custom_game/hud.css" />
+    </styles>
+
+    <snippets></snippets>
+
+    <Panel hittest="false" class="MainHud">
+        <!-- ===== Information Panel (collapsible) ===== -->
+        <Panel id="InfoPanel" hittest="true">
+            <Button id="InfoCollapseBtn" onactivate="OnInfoCollapseClicked()">
+                <Label text="⟨" />
+            </Button>
+
+            <Panel id="InfoHeader">
+                <Label id="InfoTitle" text="INFORMATION" />
+                <Panel id="InfoMMRWrap">
+                    <Image id="InfoMMRIcon" src="file://{resources}/images/custom_game/immortal.png" />
+                    <Label id="InfoMMRText" text="MMR: ---" />
+                </Panel>
+            </Panel>
+
+            <Panel id="InfoBody">
+                <Label id="InfoBodyText"
+                       text="• Ranked Turbo uses MMR.
+• Double Down consumes a token to double your MMR change.
+• Turbo pacing: faster gold/xp, shorter respawn.
+
+More details coming here." />
+            </Panel>
+        </Panel>
+
+        <!-- Arrow nub that remains when collapsed -->
+        <Button id="InfoExpandNub" onactivate="OnInfoExpandClicked()" hittest="true">
+            <Label text="⟩" />
+        </Button>
+        <!-- ===== /Information Panel ===== -->
+
+        <!-- ===== Double Down panel ===== -->
+        <Panel id="DoubleDown">
+            <Button id="DDClose" onactivate="OnDoubleDownCloseClicked()">
+                <Label text="X" />
+            </Button>
+            <Image id="DDIcon" src="file://{resources}/images/custom_game/DoubleDown.png" />
+            <Label id="DDTokens" text="MMR DOUBLEDOWN TOKEN (--)" />
+            <Panel id="DDButtons">
+                <Button id="DDAction" onactivate="OnDoubleDownClicked()">
+                    <Label id="DDActionLabel" text="PREDICT YOUR VICTORY!" />
+                </Button>
+            </Panel>
+        </Panel>
+        <!-- ===== /Double Down panel ===== -->
+    </Panel>
+</root>

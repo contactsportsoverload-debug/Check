@@ -1,0 +1,135 @@
+/* hud.css
+/* =============================================================================
+   HUD: Double Down panel + NEW Collapsible Information Panel
+   - Panorama-safe values only
+   - InfoPanel opens over DoubleDown and can collapse left leaving a nub
+   ============================================================================ */
+
+/* ===== Root ===== */
+.MainHud {
+  width: 100%;
+  height: 100%;
+}
+
+/* =============================================================================
+   Double Down panel (rectangular, kept)
+   ========================================================================== */
+#DoubleDown {
+  flow-children: down;
+  width: 300px;
+  padding: 10px 12px 12px 12px;
+
+  background-color: #000000;
+  border: 0px;
+  border-radius: 0px;
+  box-shadow: none;
+
+  horizontal-align: left;
+  vertical-align: center;
+  margin-left: 0px;
+  z-index: 15; /* BELOW InfoPanel */
+}
+#DDClose { width: 18px; height: 18px; horizontal-align: right; vertical-align: top; margin-top: 0px; margin-right: 0px; background-color: transparent; border: 0; }
+#DDClose Label { horizontal-align: center; vertical-align: center; color: #FFFFFF; font-size: 14px; font-weight: bold; opacity: 0.85; }
+#DDClose:hover Label { opacity: 1; }
+#DDIcon { width: 80px; height: 80px; horizontal-align: center; margin-top: 4px; margin-bottom: 6px; }
+#DDTokens { horizontal-align: center; margin-top: 2px; margin-bottom: 10px; color: #C8C8C8; font-size: 16px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+#DDButtons { flow-children: none; width: 100%; horizontal-align: center; }
+#DDAction { width: 260px; height: 44px; horizontal-align: center; background-color: gradient( linear, 0% 0%, 0% 100%, from(#3b3b3b), to(#7a7a7a) ); border: 1px solid #9a9a9a; border-radius: 2px; }
+#DDAction Label, #DDActionLabel { horizontal-align: center; vertical-align: center; color: #FFFFFF; font-size: 16px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+#DDAction:hover { background-color: gradient( linear, 0% 0%, 0% 100%, from(#474747), to(#8a8a8a) ); border: 1px solid #b0b0b0; }
+#DDAction:active { pre-transform-scale2d: 0.98; }
+.DDTitle { visibility: collapse; }
+
+/* =============================================================================
+   Collapsible Information Panel (upper-left)
+   ========================================================================== */
+#InfoPanel {
+  horizontal-align: left;
+  vertical-align: top;
+  margin-left: 0px;
+  margin-top: 110px;
+  width: 360px;
+  height: 420px;
+  padding: 10px 12px;
+
+  background-color: rgba(0,0,0,0.88);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left-width: 0;
+  border-radius: 0 6px 6px 0;
+  box-shadow: #000000AA 0px 8px 24px 0px;
+
+  flow-children: down;
+  z-index: 30;
+  transition-property: margin-left, opacity;
+  transition-duration: 0.15s;
+}
+
+#InfoPanel.Collapsed {
+  margin-left: -360px;
+  opacity: 0.96;
+}
+
+#InfoHeader {
+  flow-children: right;
+  width: 100%;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+#InfoTitle {
+  color: #FFFFFF;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  vertical-align: center;
+}
+
+#InfoMMRWrap {
+  flow-children: right;
+  horizontal-align: right;
+  vertical-align: center;
+}
+#InfoMMRIcon { width: 20px; height: 20px; margin-right: 6px; opacity: 0.9; }
+#InfoMMRText { color: #FFFFFF; font-size: 16px; font-weight: bold; }
+
+#InfoBody {
+  width: 100%;
+  height: fill-parent-flow(1.0);
+  margin-top: 8px;
+  overflow: squish scroll;
+}
+#InfoBodyText {
+  color: #D8D8D8;
+  font-size: 16px;
+  font-weight: normal;
+  line-height: 1.4;
+}
+
+#InfoCollapseBtn {
+  width: 22px;
+  height: 22px;
+  horizontal-align: right;
+  vertical-align: top;
+  background-color: transparent;
+  border: 0;
+}
+#InfoCollapseBtn Label { horizontal-align: center; vertical-align: center; color: #FFFFFF; font-size: 16px; font-weight: bold; opacity: 0.85; }
+#InfoCollapseBtn:hover Label { opacity: 1; }
+
+#InfoExpandNub {
+  width: 22px;
+  height: 64px;
+  horizontal-align: left;
+  vertical-align: top;
+  margin-left: 0px;
+  margin-top: 110px;
+  background-color: rgba(0,0,0,0.88);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left-width: 0;
+  border-radius: 0 6px 6px 0;
+  visibility: collapse;
+  z-index: 31;
+}
+#InfoExpandNub Label { horizontal-align: center; vertical-align: center; color: #FFFFFF; font-size: 16px; font-weight: bold; opacity: 0.85; }
+#InfoExpandNub:hover Label { opacity: 1; }
